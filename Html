@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BastGadg etFinds — Amazon Gadget Deals</title>
+  <meta name="description" content="BastGadg etFinds curates useful, affordable gadgets. As an Amazon Associate I earn from qualifying purchases." />
+  <meta property="og:title" content="BastGadg etFinds — Amazon Gadget Deals" />
+  <meta property="og:description" content="Curated gadgets & accessories in one place." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🛒</text></svg>">
+  <style>
+    :root{
+      --bg:#0b0f14; --panel:#121824; --muted:#9fb0c0; --text:#e6eef6; --accent:#4cc9f0; --accent-2:#b5179e; --ok:#2dd4bf;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(180deg,var(--bg),#0d1320 40%,#0b0f14);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+    a{color:inherit}
+    .container{max-width:1120px;margin:0 auto;padding:20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(9,13,20,.7);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid #1f2b3d}
+    .nav{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 20px}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(80% 80% at 20% 20%,var(--accent),#1e2a3a);box-shadow:0 10px 30px rgba(76,201,240,.25)}
+    .brand h1{font-size:20px;margin:0;letter-spacing:.2px}
+    .tag{font-size:12px;color:var(--muted)}
+    .searchbar{display:flex;gap:8px;align-items:center;background:#0f1624;border:1px solid #203049;border-radius:14px;padding:8px 12px;flex:1;max-width:520px}
+    .searchbar input{all:unset;color:var(--text);width:100%}
+    .filters{display:flex;gap:8px;align-items:center}
+    .pill{border:1px solid #203049;background:#0f1624;padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+    .pill.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(76,201,240,.15)}
+    .hero{padding:28px 20px}
+    .hero h2{margin:0 0 6px 0;font-size:28px}
+    .hero p{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 12;background:linear-gradient(180deg,#0f1624,#0b101a);border:1px solid #203049;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .2s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    .thumb{width:100%;height:190px;object-fit:cover;background:#0a0f18}
+    .content{padding:14px}
+    .title{font-weight:700;margin:0 0 6px 0}
+    .desc{font-size:14px;color:var(--muted);margin:0 0 10px 0}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .badge{font-size:12px;color:#0a0f18;background:linear-gradient(135deg,var(--ok),#16a085);padding:4px 8px;border-radius:999px}
+    .price{font-weight:700}
+    .cta{display:flex;gap:10px;margin-top:auto;padding:14px;background:#0d1422;border-top:1px solid #203049}
+    .cta a{flex:1;text-align:center;text-decoration:none;padding:10px 14px;border-radius:12px;display:inline-block}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:700}
+    .btn-ghost{border:1px solid #203049}
+    footer{margin-top:40px;border-top:1px solid #1f2b3d;padding:24px 20px;color:var(--muted);font-size:14px}
+    .disclosure{background:#0f1624;border:1px solid #203049;border-radius:12px;padding:12px;margin-top:8px}
+    .foot-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .notice{font-size:12px;color:#8fb4ff}
+    @media(min-width:640px){.card{grid-column:span 6}.thumb{height:170px}}
+    @media(min-width:1024px){.card{grid-column:span 4}.thumb{height:160px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav container">
+      <div class="brand">
+        <div class="logo">⚡</div>
+        <div>
+          <h1>BastGadg etFinds</h1>
+          <div class="tag">Curated gadgets • Deals • Accessories</div>
+        </div>
+      </div>
+      <label class="searchbar" aria-label="Search products">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/></svg>
+        <input id="search" type="search" placeholder="Search gadgets (e.g. earbuds, power bank)…" />
+      </label>
+      <div class="filters" role="group" aria-label="Category filters">
+        <button class="pill active" data-cat="all">All</button>
+        <button class="pill" data-cat="audio">Audio</button>
+        <button class="pill" data-cat="mobile">Mobile</button>
+        <button class="pill" data-cat="home">Home</button>
+        <button class="pill" data-cat="work">Work</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Fresh gadget picks — updated manually by you ✨</h2>
+      <p>Replace links with your Amazon Associates links (update <code>YOURTAG-20</code> and ASINs). We earn from qualifying purchases.</p>
+      <p class="notice">Tip: Add <code>rel="nofollow sponsored"</code> to affiliate links. Already included below.</p>
+    </section>
+
+    <section class="grid" id="products"></section>
+  </main>
+
+  <footer class="container">
+    <div class="disclosure">
+      <strong>Affiliate disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Prices and availability are accurate as of the date/time indicated and are subject to change.
+    </div>
+    <div class="foot-links">
+      <a href="#" id="openDisclosure">Disclosure</a>
+      <a href="mailto:hello@example.com">Contact</a>
+      <a href="#" id="openAbout">About</a>
+      <a href="#" id="openPrivacy">Privacy</a>
+    </div>
+  </footer>
+
+  <dialog id="modal"><article id="modalContent"></article><form method="dialog"><button class="pill" style="margin-top:12px">Close</button></form></dialog>
+
+  <script>
+    // ===== EDIT YOUR AFFILIATE TAG HERE =====
+    const AMAZON_TAG = "YOURTAG-20"; // <-- replace with your Amazon Associates tag
+
+    // ====== SAMPLE PRODUCTS (replace ASINs + text to your picks) ======
+    const PRODUCTS = [
+      {
+        title: "Wireless Earbuds (Bluetooth 5.3)",
+        asin: "B0B3GQ8L1X",
+        img: "https://images.unsplash.com/photo-1518443895914-6f828d79aa9a?w=1200&q=80&auto=format&fit=crop",
+        desc: "Lightweight buds with long battery life and clear calls.",
+        price: "$29–$39",
+        cat: ["audio","mobile"],
+        badges: ["Best Value","Popular"]
+      },
+      {
+        title: "20,000mAh USB-C Power Bank",
+        asin: "B0B8Q6W8GD",
+        img: "https://images.unsplash.com/photo-1555626907-68da0aeaa37f?w=1200&q=80&auto=format&fit=crop",
+        desc: "Fast charging PD power bank for phones and tablets.",
+        price: "$24–$34",
+        cat: ["mobile","work"],
+        badges: ["Fast Charge"]
+      },
+      {
+        title: "Smart LED Light Strip (5m)",
+        asin: "B08C7KC9CB",
+        img: "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?w=1200&q=80&auto=format&fit=crop",
+        desc: "RGBIC strip with app + music sync for room vibes.",
+        price: "$15–$25",
+        cat: ["home"],
+        badges: ["Trending"]
+      },
+      {
+        title: "Mechanical Keyboard (Hot‑swap, 75%)",
+        asin: "B0BMM8XK8F",
+        img: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200&q=80&auto=format&fit=crop",
+        desc: "Compact layout with hot‑swappable switches and white backlight.",
+        price: "$49–$79",
+        cat: ["work"],
+        badges: ["Editor Pick"]
+      },
+      {
+        title: "1080p USB Webcam with Mic",
+        asin: "B08CVZ4939",
+        img: "https://images.unsplash.com/photo-1590080876637-62ff86fd0b44?w=1200&q=80&auto=format&fit=crop",
+        desc: "Auto‑focus HD webcam for meetings and streaming.",
+        price: "$19–$29",
+        cat: ["work"],
+        badges: ["Budget"]
+      },
+      {
+        title: "MagSafe-Compatible Phone Stand",
+        asin: "B0B2FZ6Z6L",
+        img: "https://images.unsplash.com/photo-1617042375876-a13e36732a04?w=1200&q=80&auto=format&fit=crop",
+        desc: "Aluminum desktop stand. Folds flat for travel.",
+        price: "$12–$18",
+        cat: ["mobile","work"],
+        badges: ["Portable"]
+      },
+      {
+        title: "Compact Bluetooth Speaker",
+        asin: "B07Q2YVJ7H",
+        img: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=1200&q=80&auto=format&fit=crop",
+        desc: "Pocket‑sized speaker with surprisingly big sound.",
+        price: "$15–$25",
+        cat: ["audio","home"],
+        badges: ["Gift Pick"]
+      },
+      {
+        title: "USB-C Hub (6‑in‑1)",
+        asin: "B07ZVKTP53",
+        img: "https://images.unsplash.com/photo-1586015555751-63bb77f432bd?w=1200&q=80&auto=format&fit=crop",
+        desc: "HDMI, SD, and fast USB ports for laptops & tablets.",
+        price: "$21–$39",
+        cat: ["work","mobile"],
+        badges: ["Versatile"]
+      }
+    ];
+
+    // ====== RENDERING ======
+    const grid = document.getElementById('products');
+    const searchInput = document.getElementById('search');
+    const catButtons = Array.from(document.querySelectorAll('.pill[data-cat]'));
+    let activeCat = 'all';
+
+    function productUrl(asin){
+      const u = new URL('https://www.amazon.com/dp/' + asin);
+      if(AMAZON_TAG) u.searchParams.set('tag', AMAZON_TAG);
+      return u.toString();
+    }
+
+    function cardHTML(p){
+      return `
+        <article class="card">
+          <img class="thumb" loading="lazy" src="${p.img}" alt="${p.title}"/>
+          <div class="content">
+            <h3 class="title">${p.title}</h3>
+            <p class="desc">${p.desc}</p>
+            <div class="badges">${(p.badges||[]).map(b=>`<span class="badge">${b}</span>`).join('')}</div>
+            <div class="price">${p.price}</div>
+          </div>
+          <div class="cta">
+            <a class="btn-ghost" href="#" data-details='${JSON.stringify(p).replaceAll("'","&apos;")}' aria-label="More details about ${p.title}">Details</a>
+            <a class="btn-primary" href="${productUrl(p.asin)}" target="_blank" rel="nofollow sponsored noopener" aria-label="View on Amazon: ${p.title}">View on Amazon</a>
+          </div>
+        </article>`;
+    }
+
+    function render(){
+      const q = (searchInput.value||'').trim().toLowerCase();
+      const items = PRODUCTS.filter(p=>{
+        const matchCat = activeCat==='all' || p.cat?.includes(activeCat);
+        const matchQuery = !q || [p.title,p.desc,(p.badges||[]).join(' '),(p.cat||[]).join(' ')].join(' ').toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+      grid.innerHTML = items.map(cardHTML).join('');
+      attachDetailHandlers();
+    }
+
+    function attachDetailHandlers(){
+      document.querySelectorAll('.btn-ghost').forEach(btn=>{
+        btn.addEventListener('click',(e)=>{
+          e.preventDefault();
+          const data = JSON.parse(btn.getAttribute('data-details'));
+          const html = `
+            <h3 style="margin-top:0">${data.title}</h3>
+            <img src="${data.img}" alt="${data.title}" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover" loading="lazy"/>
+            <p style="color:var(--muted)">${data.desc}</p>
+            <p><strong>Estimated price:</strong> ${data.price}</p>
+            <p><a class="pill" href="${productUrl(data.asin)}" target="_blank" rel="nofollow sponsored noopener">Buy on Amazon</a></p>
+          `;
+          document.getElementById('modalContent').innerHTML = html;
+          document.getElementById('modal').showModal();
+        });
+      });
+    }
+
+    // Search and filter events
+    searchInput.addEventListener('input', render);
+    catButtons.forEach(b=>b.addEventListener('click', ()=>{
+      catButtons.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      activeCat = b.dataset.cat;
+      render();
+    }));
+
+    // Simple modal content for footer links
+    const modal = document.getElementById('modal');
+    const content = document.getElementById('modalContent');
+    document.getElementById('openDisclosure').addEventListener('click', (e)=>{
+      e.preventDefault();
+      content.innerHTML = `<h3 style="margin-top:0">Affiliate Disclosure</h3><p>We are participants in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>`;
+      modal.showModal();
+    });
+    document.getElementById('openAbout').addEventListener('click', (e)=>{
+      e.preventDefault();
+      content.innerHTML = `<h3 style="margin-top:0">About BastGadg etFinds</h3><p>We curate practical, affordable gadgets we personally like. Links may be affiliate links; it helps keep this site free for you.</p>`;
+      modal.showModal();
+    });
+    document.getElementById('openPrivacy').addEventListener('click', (e)=>{
+      e.preventDefault();
+      content.innerHTML = `<h3 style="margin-top:0">Privacy</h3><p>We do not collect personal data on this site. External stores (like Amazon) may set cookies when you click–please review their policies.</p>`;
+      modal.showModal();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
